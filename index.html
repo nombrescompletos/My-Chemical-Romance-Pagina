@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Creative Motion Studio</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <main class="hero" id="experiencia">
+        <canvas id="miCanvas" aria-hidden="true"></canvas>
+
+        <!-- Elemento decorativo CSS -->
+        <div class="orbita" aria-hidden="true">
+            <span class="punto-orbita"></span>
+        </div>
+
+        <!-- Espacio para agregar tu imagen -->
+        <div class="espacio-imagen">
+            <img src="imagen.jpg" alt="Imagen principal">
+        </div>
+
+        <div class="controles">
+            <button id="btnVelocidad" class="control" type="button">
+                Velocidad: 1x
+            </button>
+            <button id="btnPausa" class="control" type="button" aria-pressed="false">
+                Pausar
+            </button>
+        </div>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>

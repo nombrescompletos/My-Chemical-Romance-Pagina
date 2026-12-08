@@ -1,0 +1,189 @@
+/* Paleta inspirada en Three Cheers for Sweet Revenge y The Black Parade */
+:root {
+    --fondo: #111111;
+    --rojo: #a30d27;
+    --rojo-claro: #d51d3b;
+    --blanco: #e9e4dc;
+    --gris: #777777;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+html, body {
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    overflow: hidden;
+}
+
+body {
+    background: var(--fondo);
+    color: var(--blanco);
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+.hero {
+    position: relative;
+    width: 100%;
+    min-height: 100vh;
+    height: 100vh;
+    overflow: hidden;
+    isolation: isolate;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background:
+        radial-gradient(circle at center, #292526 0%, #171516 48%, #090909 100%);
+}
+
+/* Canvas ocupa toda la pantalla */
+#miCanvas {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 0;
+}
+
+/* Elemento visual decorativo: órbita giratoria */
+.orbita {
+    position: absolute;
+    width: min(48vw, 390px);
+    aspect-ratio: 1;
+    border: 1px solid rgba(233, 228, 220, 0.45);
+    border-radius: 50%;
+    z-index: 1;
+    pointer-events: none;
+    animation: girar 18s linear infinite;
+    box-shadow: 0 0 35px rgba(163, 13, 39, 0.13);
+}
+
+.orbita::before,
+.orbita::after {
+    content: "";
+    position: absolute;
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    background: var(--rojo-claro);
+    box-shadow: 0 0 18px var(--rojo);
+}
+
+.orbita::before {
+    top: 9%;
+    left: 17%;
+}
+
+.orbita::after {
+    right: 13%;
+    bottom: 15%;
+    width: 7px;
+    height: 7px;
+    background: var(--blanco);
+    box-shadow: 0 0 14px var(--blanco);
+}
+
+.punto-orbita {
+    position: absolute;
+    top: 50%;
+    left: -7px;
+    width: 14px;
+    height: 14px;
+    border-radius: 50%;
+    background: var(--rojo);
+}
+
+/* Reemplaza imagen.png por el nombre de tu archivo */
+.espacio-imagen {
+    position: relative;
+    z-index: 2;
+    width: min(25vw, 230px);
+    height: min(25vw, 230px);
+    min-width: 125px;
+    min-height: 125px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    overflow: hidden;
+    background: rgba(10, 10, 10, 0.28);
+    border: 1px solid rgba(233, 228, 220, 0.28);
+    box-shadow: 0 0 35px rgba(163, 13, 39, 0.22);
+    animation: flotar 5s ease-in-out infinite;
+}
+
+.espacio-imagen img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+
+/* Controles pequeños y discretos */
+.controles {
+    position: absolute;
+    z-index: 4;
+    right: 22px;
+    bottom: 22px;
+    display: flex;
+    gap: 8px;
+}
+
+.control {
+    padding: 9px 12px;
+    color: var(--blanco);
+    background: rgba(15, 15, 15, 0.72);
+    border: 1px solid rgba(233, 228, 220, 0.35);
+    border-radius: 3px;
+    font-size: 11px;
+    letter-spacing: 0.04em;
+    cursor: pointer;
+    transition: background-color 0.25s ease, border-color 0.25s ease,
+                transform 0.25s ease;
+}
+
+.control:hover,
+.control:focus-visible {
+    background: var(--rojo);
+    border-color: var(--rojo-claro);
+    transform: translateY(-2px);
+}
+
+@keyframes girar {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+}
+
+@keyframes flotar {
+    0%, 100% { transform: translateY(0) scale(1); }
+    50% { transform: translateY(-9px) scale(1.025); }
+}
+
+.pausado .orbita,
+.pausado .espacio-imagen {
+    animation-play-state: paused;
+}
+
+@media (max-width: 600px) {
+    .orbita {
+        width: 70vw;
+    }
+
+    .espacio-imagen {
+        width: 34vw;
+        height: 34vw;
+    }
+
+    .controles {
+        right: 12px;
+        bottom: 12px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .orbita,
+    .espacio-imagen {
+        animation-duration: 30s;
+    }
+}
